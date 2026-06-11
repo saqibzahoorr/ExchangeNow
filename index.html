@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="ExchangeNow — Instant currency conversion with live exchange rates across 90+ global currencies." />
+  <meta name="theme-color" content="#2563eb" />
+
+  <title>ExchangeNow — Live Currency Converter</title>
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232563eb'/%3E%3Cg stroke='white' stroke-width='5' stroke-linecap='round' stroke-linejoin='round' fill='none'%3E%3Cpolyline points='14,22 50,22'/%3E%3Cpolyline points='42,14 50,22 42,30'/%3E%3Cpolyline points='50,42 14,42'/%3E%3Cpolyline points='22,34 14,42 22,50'/%3E%3C/g%3E%3C/svg%3E" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232563eb'/%3E%3Cg stroke='white' stroke-width='5' stroke-linecap='round' stroke-linejoin='round' fill='none'%3E%3Cpolyline points='14,22 50,22'/%3E%3Cpolyline points='42,14 50,22 42,30'/%3E%3Cpolyline points='50,42 14,42'/%3E%3Cpolyline points='22,34 14,42 22,50'/%3E%3C/g%3E%3C/svg%3E" />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Background decorations -->
+  <div class="page-bg"   aria-hidden="true"></div>
+  <div class="page-grid" aria-hidden="true"></div>
+
+  <!-- ============================================================
+       HEADER
+       ============================================================ -->
+  <header class="header">
+
+    <div class="logo" role="img" aria-label="ExchangeNow — Live Currency Converter">
+      <div class="logo-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24">
+          <polyline points="17 1 21 5 17 9"/>
+          <path d="M3 11V9a4 4 0 0 1 4-4h14"/>
+          <polyline points="7 23 3 19 7 15"/>
+          <path d="M21 13v2a4 4 0 0 1-4 4H3"/>
+        </svg>
+      </div>
+      <div class="logo-text">
+        <span class="logo-name">ExchangeNow</span>
+        <span class="logo-sub">Live Currency Converter</span>
+      </div>
+    </div>
+
+    <div class="header-right">
+      <div class="live-pill">
+        <span class="live-dot" aria-hidden="true"></span>
+        Live Rates
+      </div>
+
+      <button class="btn-browse" onclick="openBrowser()" aria-label="Browse all currencies">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="10"/>
+          <line x1="2" y1="12" x2="22" y2="12"/>
+          <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10A15.3 15.3 0 0 1 12 2z"/>
+        </svg>
+        <span>Browse Currencies</span>
+      </button>
+    </div>
+
+  </header>
+
+  <!-- ============================================================
+       MAIN
+       ============================================================ -->
+  <main class="main">
+
+    <!-- Hero -->
+    <section class="hero" aria-label="Introduction">
+      <div class="hero-kicker">
+        <span class="kicker-bar" aria-hidden="true"></span>
+        <span class="kicker-text">Real-Time Exchange Rates</span>
+      </div>
+
+      <h1 class="hero-title">
+        Convert <span class="grad">instantly.</span><br>
+        Trade confidently.
+      </h1>
+
+      <p class="hero-desc">
+        Live rates across all currencies, updated every minute.
+        Auto-detects your local currency so you can start converting right away.
+      </p>
+
+      <div class="hero-stats" aria-label="Key statistics">
+        <div class="stat-item">
+          <span class="stat-value">85+</span>
+          <span class="stat-label">Currencies</span>
+        </div>
+        <div class="stat-divider" aria-hidden="true"></div>
+        <div class="stat-item">
+          <span class="stat-value">Live</span>
+          <span class="stat-label">Exchange Rates</span>
+        </div>
+        <div class="stat-divider" aria-hidden="true"></div>
+        <div class="stat-item">
+          <span class="stat-value">Free</span>
+          <span class="stat-label">Always</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Converter Card -->
+    <div class="converter-card" id="converterCard">
+
+      <!-- Loading overlay -->
+      <div class="card-loader" id="cardLoader" aria-live="polite" aria-label="Loading rates">
+        <div class="spinner"></div>
+      </div>
+
+      <div class="card-body">
+
+        <!-- Amount -->
+        <div class="amount-section">
+          <label class="field-label" for="amountInput">Amount</label>
+          <div class="amount-field">
+            <span class="amount-prefix" id="amountPrefix" aria-hidden="true">$</span>
+            <input
+              type="number"
+              class="amount-input"
+              id="amountInput"
+              value="1"
+              min="0"
+              step="any"
+              placeholder="0"
+              autocomplete="off"
+              aria-label="Amount to convert"
+            />
+          </div>
+        </div>
+
+    
+        <div class="selectors-row">
+
+          <!-- FROM selector -->
+          <div class="sel-group">
+            <span class="field-label">From</span>
+            <div class="dd-wrap" id="fromWrap">
+              <button
+                class="currency-btn"
+                id="fromBtn"
+                onclick="toggleDropdown('from')"
+                aria-haspopup="listbox"
+                aria-expanded="false"
+                aria-label="Select source currency">
+                <span class="btn-flag" id="fromFlag" aria-hidden="true">🇺🇸</span>
+                <span class="btn-text">
+                  <span class="btn-code" id="fromCode">USD</span>
+                  <span class="btn-name" id="fromName">US Dollar</span>
+                </span>
+                <span class="btn-caret" aria-hidden="true">▾</span>
+              </button>
+
+              <div class="dropdown" id="fromDD" role="listbox" aria-label="Source currencies">
+                <div class="dd-input-wrap">
+                  <svg class="dd-search-icon" viewBox="0 0 24 24" aria-hidden="true">
+                    <circle cx="11" cy="11" r="8"/>
+                    <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                  </svg>
+                  <input
+                    class="dd-search"
+                    type="text"
+                    id="fromSearch"
+                    placeholder="Search currency…"
+                    oninput="filterDropdown('from')"
+                    autocomplete="off"
+                    aria-label="Search source currency"
+                  />
+                </div>
+                <div class="dd-list" id="fromList" role="group"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Swap — centered column -->
+          <div class="swap-col">
+            <button
+              class="btn-swap"
+              onclick="swapCurrencies()"
+              aria-label="Swap From and To currencies"
+              title="Swap currencies">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <polyline points="17 1 21 5 17 9"/>
+                <path d="M3 11V9a4 4 0 0 1 4-4h14"/>
+                <polyline points="7 23 3 19 7 15"/>
+                <path d="M21 13v2a4 4 0 0 1-4 4H3"/>
+              </svg>
+            </button>
+          </div>
+
+          <!-- TO selector -->
+          <div class="sel-group">
+            <span class="field-label">To</span>
+            <div class="dd-wrap" id="toWrap">
+              <button
+                class="currency-btn"
+                id="toBtn"
+                onclick="toggleDropdown('to')"
+                aria-haspopup="listbox"
+                aria-expanded="false"
+                aria-label="Select target currency">
+                <span class="btn-flag" id="toFlag" aria-hidden="true">🇵🇰</span>
+                <span class="btn-text">
+                  <span class="btn-code" id="toCode">PKR</span>
+                  <span class="btn-name" id="toName">Pakistani Rupee</span>
+                </span>
+                <span class="btn-caret" aria-hidden="true">▾</span>
+              </button>
+
+              <div class="dropdown" id="toDD" role="listbox" aria-label="Target currencies">
+                <div class="dd-input-wrap">
+                  <svg class="dd-search-icon" viewBox="0 0 24 24" aria-hidden="true">
+                    <circle cx="11" cy="11" r="8"/>
+                    <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                  </svg>
+                  <input
+                    class="dd-search"
+                    type="text"
+                    id="toSearch"
+                    placeholder="Search currency…"
+                    oninput="filterDropdown('to')"
+                    autocomplete="off"
+                    aria-label="Search target currency"
+                  />
+                </div>
+                <div class="dd-list" id="toList" role="group"></div>
+              </div>
+            </div>
+          </div>
+
+        </div><!-- /selectors-row -->
+
+        <!-- Error banner -->
+        <div class="error-banner" id="errorBanner" role="alert">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+               stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"/>
+            <line x1="12" y1="8" x2="12" y2="12"/>
+            <line x1="12" y1="16" x2="12.01" y2="16"/>
+          </svg>
+          Unable to fetch live rates — displaying approximate static values.
+        </div>
+
+        <!-- Result panel -->
+        <div class="result-panel" role="region" aria-label="Conversion result">
+          <div class="result-left-bar" aria-hidden="true"></div>
+
+          <div class="result-main">
+            <div class="result-amount" id="resultAmount" aria-live="polite">—</div>
+            <div class="result-equation" id="resultEquation">Calculating…</div>
+            <div class="result-rate-badge" id="rateBadge" aria-live="polite">—</div>
+          </div>
+
+          <button
+            class="btn-copy"
+            id="btnCopy"
+            onclick="copyResult()"
+            aria-label="Copy result to clipboard">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+            </svg>
+            Copy
+          </button>
+        </div>
+
+        <!-- Meta row -->
+        <div class="meta-row">
+          <div class="meta-left">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span id="lastUpdated">Fetching live rates…</span>
+          </div>
+          <button class="btn-refresh" onclick="fetchRates()" aria-label="Refresh exchange rates">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <polyline points="23 4 23 10 17 10"/>
+              <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/>
+            </svg>
+            Refresh
+          </button>
+        </div>
+
+      </div><!-- /card-body -->
+    </div><!-- /converter-card -->
+
+    <!-- Feature chips -->
+    <div class="features-row" role="list" aria-label="Key features">
+
+      <div class="feature-chip" role="listitem">
+        <div class="feat-icon feat-icon-blue" aria-hidden="true">⚡</div>
+        <div class="feat-body">
+          <div class="feat-title">Fast Results</div>
+          <div class="feat-desc">Convert currencies in just seconds</div>
+        </div>
+      </div>
+
+      <div class="feature-chip" role="listitem">
+        <div class="feat-icon feat-icon-violet" aria-hidden="true">🌍</div>
+        <div class="feat-body">
+          <div class="feat-title">Worldwide Rates</div>
+          <div class="feat-desc">Exchange currencies from around the globe</div>
+        </div>
+      </div>
+
+      <div class="feature-chip" role="listitem">
+        <div class="feat-icon feat-icon-green" aria-hidden="true">🔒</div>
+        <div class="feat-body">
+          <div class="feat-title">Trusted Accuracy</div>
+          <div class="feat-desc">Accurate rates you can trust worldwide</div>
+        </div>
+      </div>
+
+    </div><!-- /features-row -->
+
+  </main>
+
+  <!-- ============================================================
+       CURRENCY BROWSER MODAL
+       ============================================================ -->
+  <div
+    class="modal-overlay"
+    id="modalOverlay"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modalHeading">
+
+    <div class="modal-sheet" id="modalSheet">
+      <div class="sheet-handle" aria-hidden="true"></div>
+
+      <div class="modal-head">
+        <div class="modal-title-row">
+          <div>
+            <span class="modal-title" id="modalHeading">Browse All Currencies</span>
+            <span class="modal-count" id="modalCount" aria-live="polite"></span>
+          </div>
+          <button
+            class="btn-modal-close"
+            onclick="closeBrowser()"
+            aria-label="Close currency browser">
+            ✕
+          </button>
+        </div>
+
+        <div class="modal-search-wrap">
+          <svg class="modal-search-ico" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"/>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+          </svg>
+          <input
+            class="modal-search"
+            type="text"
+            id="modalSearch"
+            placeholder="Search by name, code, or country…"
+            oninput="filterBrowser()"
+            autocomplete="off"
+            aria-label="Search currencies"
+          />
+        </div>
+
+        <div class="side-toggle">
+          <span class="side-label">Selecting for:</span>
+          <button class="side-pill from-active" id="sideFrom"
+                  onclick="setActiveSide('from')" aria-pressed="true"
+                  aria-label="Select for From field">← From</button>
+          <button class="side-pill inactive" id="sideTo"
+                  onclick="setActiveSide('to')" aria-pressed="false"
+                  aria-label="Select for To field">To →</button>
+        </div>
+      </div>
+
+      <div class="modal-body" id="modalBody" role="list"></div>
+    </div>
+
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- ============================================================
+       FOOTER
+       ============================================================ -->
+  <footer class="footer">
+
+    <div class="footer-brand">
+      <div class="footer-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24">
+          <polyline points="17 1 21 5 17 9"/>
+          <path d="M3 11V9a4 4 0 0 1 4-4h14"/>
+          <polyline points="7 23 3 19 7 15"/>
+          <path d="M21 13v2a4 4 0 0 1-4 4H3"/>
+        </svg>
+      </div>
+      <span class="footer-name">ExchangeNow</span>
+    </div>
+
+    <div class="footer-center">
+      <p class="footer-dev">
+        Developed by
+        <a href="https://linkedin.com/in/saqibzahoor"
+           target="_blank" rel="noopener noreferrer"
+           aria-label="Saqib Khan on LinkedIn">SAQIB KHAN</a>
+      </p>
+    </div>
+
+    <div class="footer-right">
+
+      <span class="footer-badge">© <span id="copyrightYear"></span> ExchangeNow</span>
+    </div>
+
+  </footer>
+
+  <script src="script.js"></script>
+
+</body>
+</html>
